@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Recording Scripts — Bunny Studio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f7f7f5; color: #1a1a1a; min-height: 100vh; padding: 40px 24px; }
+  .container { max-width: 680px; margin: 0 auto; }
+  .logo { font-size: 15px; font-weight: 600; color: #FE8C18; margin-bottom: 40px; }
+  h1 { font-size: 26px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .subtitle { font-size: 15px; color: #666; margin-bottom: 32px; line-height: 1.5; }
+  .card { background: white; border-radius: 14px; border: 0.5px solid #e5e5e3; padding: 24px; margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 500; color: #444; margin-bottom: 6px; }
+  input[type="email"] { width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; color: #1a1a1a; outline: none; transition: border-color 0.15s; }
+  input[type="email"]:focus { border-color: #FE8C18; }
+  .lang-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; max-height: 260px; overflow-y: auto; padding: 2px; }
+  .lang-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e5e5e3; border-radius: 8px; cursor: pointer; transition: all 0.15s; font-size: 13px; color: #333; user-select: none; }
+  .lang-item:hover { border-color: #FE8C18; background: #fff8f0; }
+  .lang-item.selected { border-color: #FE8C18; background: #fff3e0; color: #b35e00; font-weight: 500; }
+  .lang-item input[type="checkbox"] { width: 14px; height: 14px; accent-color: #FE8C18; flex-shrink: 0; pointer-events: none; }
+  .search-box { width: 100%; padding: 9px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 12px; outline: none; }
+  .search-box:focus { border-color: #FE8C18; }
+  .btn { width: 100%; padding: 13px; background: #FE8C18; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity 0.15s; margin-top: 8px; }
+  .btn:hover { opacity: 0.88; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .script-card { background: white; border-radius: 14px; border: 0.5px solid #e5e5e3; padding: 24px; margin-bottom: 16px; }
+  .script-lang { font-size: 12px; font-weight: 600; color: #FE8C18; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .script-id { font-size: 11px; color: #999; margin-bottom: 14px; }
+  .script-text { font-size: 16px; line-height: 1.75; color: #1a1a1a; background: #fff8f0; border-radius: 8px; padding: 18px; border-left: 3px solid #FE8C18; }
+  .instructions { background: #fffbec; border: 1px solid #ffe58f; border-radius: 10px; padding: 16px; margin-bottom: 24px; font-size: 14px; color: #7a5800; line-height: 1.6; }
+  .step-indicator { display: flex; gap: 8px; margin-bottom: 32px; }
+  .step { flex: 1; height: 3px; border-radius: 2px; background: #e5e5e3; }
+  .step.active { background: #FE8C18; }
+  .step.done { background: #ffbc78; }
+  .error { background: #fff2f0; border: 1px solid #ffccc7; border-radius: 8px; padding: 12px 16px; font-size: 14px; color: #a8071a; margin-bottom: 16px; display: none; }
+  .loading { text-align: center; padding: 40px; color: #666; font-size: 15px; }
+  .spinner { width: 28px; height: 28px; border: 2.5px solid #e5e5e3; border-top-color: #FE8C18; border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 14px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .selected-count { font-size: 12px; color: #FE8C18; font-weight: 500; margin-top: 6px; min-height: 18px; }
+  .continue-btn { display: block; width: 100%; padding: 13px; background: #FE8C18; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; margin-top: 8px; transition: opacity 0.15s; }
+  .continue-btn:hover { opacity: 0.88; }
+  #step1, #step2, #step3 { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">Bunny Studio</div>
+  <div class="step-indicator">
+    <div class="step active" id="dot1"></div>
+    <div class="step" id="dot2"></div>
+    <div class="step" id="dot3"></div>
+  </div>
+
+  <div id="step1">
+    <h1>Get your recording script</h1>
+    <p class="subtitle">Enter your email and select the language(s) you're applying for. We'll assign a unique script for each one.</p>
+    <div class="error" id="error1"></div>
+    <div class="card">
+      <label>Your email address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+    <div class="card">
+      <label>Language(s) you're applying for</label>
+      <input class="search-box" type="text" id="langSearch" placeholder="Search languages..." oninput="filterLangs()" />
+      <div class="lang-grid" id="langGrid"></div>
+      <div class="selected-count" id="selectedCount"></div>
+    </div>
+    <button class="btn" onclick="getScripts()">Get my script(s)</button>
+  </div>
+
+  <div id="step2">
+    <div class="loading">
+      <div class="spinner"></div>
+      Fetching your scripts...
+    </div>
+  </div>
+
+  <div id="step3">
+    <h1>Your recording script(s)</h1>
+    <p class="subtitle">Please read each script aloud and record your sample. Once done, continue to the application form.</p>
+    <div class="instructions">
+      <strong>Instructions:</strong> Read each script naturally, as if performing a real voice over job. Record one audio file per language and upload your recordings in the next step.
+    </div>
+    <div id="scriptsContainer"></div>
+    <a class="continue-btn" href="https://forms.fillout.com/t/8mEbHzzqFmus">Continue to application form</a>
+  </div>
+</div>
+
+<script>
+const SCRIPTS_DB = '5ca662d4719f40b2a72c0747b304d738';
+const ASSIGNMENTS_DB = '7202aef15f5148b28fa2aacf898a3f83';
+
+const LANGUAGES = ["Afrikaans - South Africa","Albanian","Amharic","Arabic - Algeria","Arabic - Egypt","Arabic - Emirates","Arabic - Fusha (Formal/Classical)","Arabic - Gulf (Khaliji)","Arabic - Jordan","Arabic - Kuwait","Arabic - Lebanon","Arabic - Levant (Shami)","Arabic - Morrocco","Arabic - Neutral/Baida","Arabic - Qatar","Arabic - Saudi Arabia","Arabic - Syria","Arabic - Tunisia","Armenian","Azeri","Belarusian","Bengali","Bicolano","Bisaya","Bosnian","Bulgarian","Burmese","Cambodian - Khamer","Catalan","Cebuano","Changana - Mozambique","Chavacano","Chin (Hakha) - Myanmar","Chinese - Cantonese","Chinese - Mandarin","Chinese - Wu","Creole - Haiti","Crioulo (Cape Verdean)","Croatian","Czech","Danish","Dari","Dutch - Netherlands","English - Africa","English - Arabic","English - Australia","English - Canada","English - Caribbean","English - China","English - Eastern Europe","English - England","English - England (African descent)","English - England (Midlands)","English - England (North)","English - England (South)","English - France","English - Germany","English - India","English - Indonesia","English - Ireland","English - Italy","English - Japan","English - Latin America","English - Malaysia","English - New Zealand","English - Pakistan","English - Philippines","English - Polynesia","English - Scandinavia","English - Scotland","English - Singapore","English - South Africa","English - Spain","English - USA","English - Wales","English - Western Europe","English US (African American)","English US (Caribbean)","English US (Midland)","English US (Southern)","Estonian","Euskera","Finnish","Flemish","French - Africa","French - Belgium","French - Canada","French - France","French - India","French - North West Africa (Arab)","French - Switzerland","Gaelic - Scotland","Galician","German - Austria","German - Germany","German - Switzerland","German - Turkey","Greek","Gujarati","Hausa","Hebrew","Hiligaynon - Ilonggo","Hindi","Hmong","Hokkien","Hungarian","Icelandic","Igbo","Ilocano","Indonesian - Bahasa Indonesia","Irish - Gaelic","Italian","Iu Mien","Japanese","Javanese","Kachin - Myanmar","Kannada","Kapampangan","Karen","Karenni - Myanmar","Kayin (Pwo) - Myanmar","Kayin (Sakaw) - Myanmar","Kazakh","Korean","Kurdish","Lao - Laotian","Latvian","Lithuanian","Luganda","Macedonian","Malay - Bahasa Malaysia","Malayalam","Maltese","Mam","Marathi","Mon - Myanmar","Mongolian","Nepali","Norwegian","Ojibwe - Anishinaabe","Oromo","PaOh - Myanmar","Pashto","Persian - Farsi","Polish","Portuguese - Africa","Portuguese - Brazil","Portuguese - Portugal","Punjabi","Rade","Rakhine - Myanmar","Romanian","Russian","Serbian","Slovak","Slovenian","Somali","Sorani (Iraqi Kurdish)","Spanish - Argentina","Spanish - Bolivia","Spanish - Chile","Spanish - Colombia","Spanish - Costa Rica","Spanish - Dominican Republic","Spanish - Ecuador","Spanish - El Salvador","Spanish - Guatemala","Spanish - Honduras","Spanish - Latin American Neutral","Spanish - Mexico","Spanish - Nicaragua","Spanish - Panama","Spanish - Peru","Spanish - Puerto Rico","Spanish - Spain (Castillian)","Spanish - Uruguay","Spanish - Venezuela","Swahili","Swedish","Tagalog - Filipino","Tamil","Tausug","Telugu","Thai","Turkish","Ukrainian","Urdu","Uzbek","Vietnamese","Waray","Welsh","Yoruba"];
+
+let selected = new Set();
+
+function renderLangs(filter='') {
+  const grid = document.getElementById('langGrid');
+  const filtered = LANGUAGES.filter(l => l.toLowerCase().includes(filter.toLowerCase()));
+  grid.innerHTML = filtered.map(lang => {
+    const e = lang.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    return `<div class="lang-item${selected.has(lang)?' selected':''}" onclick="toggleLang('${e}',this)"><input type="checkbox"${selected.has(lang)?' checked':''}> ${lang}</div>`;
+  }).join('');
+  updateCount();
+}
+
+function toggleLang(lang, el) {
+  if (selected.has(lang)) { selected.delete(lang); el.classList.remove('selected'); el.querySelector('input').checked=false; }
+  else { selected.add(lang); el.classList.add('selected'); el.querySelector('input').checked=true; }
+  updateCount();
+}
+
+function updateCount() {
+  const c = document.getElementById('selectedCount');
+  c.textContent = selected.size>0 ? `${selected.size} language${selected.size>1?'s':''} selected` : '';
+}
+
+function filterLangs() { renderLangs(document.getElementById('langSearch').value); }
+
+function showStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById('step'+i).style.display = i===n?'block':'none';
+    document.getElementById('dot'+i).className = 'step'+(i<n?' done':i===n?' active':'');
+  });
+}
+
+async function notionCall(endpoint, body) {
+  const res = await fetch('/.netlify/functions/notion', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ endpoint, body })
+  });
+  if (!res.ok) throw new Error('Function error: ' + res.status);
+  return res.json();
+}
+
+async function fetchScriptForLang(lang) {
+  const data = await notionCall('/databases/'+SCRIPTS_DB+'/query', {
+    filter: { and: [
+      { property: 'Language', rich_text: { equals: lang } },
+      { property: 'Active', checkbox: { equals: true } }
+    ]}
+  });
+  if (!data.results || data.results.length === 0) return null;
+  const pick = data.results[Math.floor(Math.random()*data.results.length)];
+  const sid = pick.properties['Script ID']?.unique_id;
+  const idStr = sid ? sid.prefix+'-'+sid.number : pick.id.slice(0,8).toUpperCase();
+  const text = pick.properties['Script']?.rich_text?.[0]?.text?.content || '(No script text)';
+  return { id: idStr, text, lang };
+}
+
+async function saveAssignment(email, lang, scriptId, scriptText) {
+  await notionCall('/pages', {
+    parent: { database_id: ASSIGNMENTS_DB },
+    properties: {
+      Name: { title: [{ text: { content: email+' — '+lang } }] },
+      'Applicant Email': { email },
+      'Language': { rich_text: [{ text: { content: lang } }] },
+      'Script ID': { rich_text: [{ text: { content: scriptId } }] },
+      'Script Text': { rich_text: [{ text: { content: scriptText.slice(0,1900) } }] }
+    }
+  });
+}
+
+async function getScripts() {
+  const email = document.getElementById('email').value.trim();
+  const errEl = document.getElementById('error1');
+  errEl.style.display = 'none';
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errEl.textContent = 'Please enter a valid email address.'; errEl.style.display='block'; return;
+  }
+  if (selected.size === 0) {
+    errEl.textContent = 'Please select at least one language.'; errEl.style.display='block'; return;
+  }
+  showStep(2);
+  try {
+    const langs = Array.from(selected);
+    const results = [];
+    for (const lang of langs) {
+      const script = await fetchScriptForLang(lang);
+      if (script) { await saveAssignment(email, lang, script.id, script.text); results.push(script); }
+      else results.push({ id: 'N/A', text: 'No script available yet for '+lang+'. Please contact Bunny Studio.', lang });
+    }
+    document.getElementById('scriptsContainer').innerHTML = results.map(r =>
+      `<div class="script-card"><div class="script-lang">${r.lang}</div><div class="script-id">Script ID: ${r.id}</div><div class="script-text">${r.text}</div></div>`
+    ).join('');
+    showStep(3);
+  } catch(e) {
+    showStep(1);
+    errEl.textContent = 'Something went wrong: '+e.message+'. Please try again.';
+    errEl.style.display = 'block';
+  }
+}
+
+showStep(1);
+renderLangs();
+</script>
+</body>
+</html>
