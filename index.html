@@ -54,8 +54,8 @@
   </div>
 
   <div id="step1">
-    <h1>Get your recording script</h1>
-    <p class="subtitle">Enter your email and select the language(s) you're applying for. We'll assign a unique script for each one.</p>
+    <h1>Get your script(s)</h1>
+    <p class="subtitle">Enter the same email address used for your application submission and select the language(s) you're applying for. We'll assign a unique script for each one.</p>
     <div class="error" id="error1"></div>
     <div class="card">
       <label>Your email address</label>
@@ -78,19 +78,19 @@
   </div>
 
   <div id="step3">
-    <h1>Your recording script(s)</h1>
-    <p class="subtitle">Please read each script aloud and record your sample. Once done, continue to the application form.</p>
+    <h1>Your script(s)</h1>
+    <p class="subtitle">Use the following script(s) to record your sample(s). Once your sample(s) is/are ready, return to the application form.</p>
     <div class="instructions">
       <strong>Instructions:</strong> Read each script naturally, as if performing a real voice over job. Record one audio file per language and upload your recordings in the next step.
     </div>
     <div id="scriptsContainer"></div>
-    <a class="continue-btn" href="https://forms.fillout.com/t/8mEbHzzqFmus">Continue to application form</a>
+    <a class="continue-btn" href="https://forms.fillout.com/t/8mEbHzzqFmus">Return to application form</a>
   </div>
 </div>
 
 <script>
-const SCRIPTS_DB = '5ca662d4719f40b2a72c0747b304d738';
-const ASSIGNMENTS_DB = '7202aef15f5148b28fa2aacf898a3f83';
+const SCRIPTS_DB = '5ca662d4-719f-40b2-a72c-0747b304d738';
+const ASSIGNMENTS_DB = '7202aef1-5f51-48b2-8fa2-aacf898a3f83';
 
 const LANGUAGES = ["Afrikaans - South Africa","Albanian","Amharic","Arabic - Algeria","Arabic - Egypt","Arabic - Emirates","Arabic - Fusha (Formal/Classical)","Arabic - Gulf (Khaliji)","Arabic - Jordan","Arabic - Kuwait","Arabic - Lebanon","Arabic - Levant (Shami)","Arabic - Morrocco","Arabic - Neutral/Baida","Arabic - Qatar","Arabic - Saudi Arabia","Arabic - Syria","Arabic - Tunisia","Armenian","Azeri","Belarusian","Bengali","Bicolano","Bisaya","Bosnian","Bulgarian","Burmese","Cambodian - Khamer","Catalan","Cebuano","Changana - Mozambique","Chavacano","Chin (Hakha) - Myanmar","Chinese - Cantonese","Chinese - Mandarin","Chinese - Wu","Creole - Haiti","Crioulo (Cape Verdean)","Croatian","Czech","Danish","Dari","Dutch - Netherlands","English - Africa","English - Arabic","English - Australia","English - Canada","English - Caribbean","English - China","English - Eastern Europe","English - England","English - England (African descent)","English - England (Midlands)","English - England (North)","English - England (South)","English - France","English - Germany","English - India","English - Indonesia","English - Ireland","English - Italy","English - Japan","English - Latin America","English - Malaysia","English - New Zealand","English - Pakistan","English - Philippines","English - Polynesia","English - Scandinavia","English - Scotland","English - Singapore","English - South Africa","English - Spain","English - USA","English - Wales","English - Western Europe","English US (African American)","English US (Caribbean)","English US (Midland)","English US (Southern)","Estonian","Euskera","Finnish","Flemish","French - Africa","French - Belgium","French - Canada","French - France","French - India","French - North West Africa (Arab)","French - Switzerland","Gaelic - Scotland","Galician","German - Austria","German - Germany","German - Switzerland","German - Turkey","Greek","Gujarati","Hausa","Hebrew","Hiligaynon - Ilonggo","Hindi","Hmong","Hokkien","Hungarian","Icelandic","Igbo","Ilocano","Indonesian - Bahasa Indonesia","Irish - Gaelic","Italian","Iu Mien","Japanese","Javanese","Kachin - Myanmar","Kannada","Kapampangan","Karen","Karenni - Myanmar","Kayin (Pwo) - Myanmar","Kayin (Sakaw) - Myanmar","Kazakh","Korean","Kurdish","Lao - Laotian","Latvian","Lithuanian","Luganda","Macedonian","Malay - Bahasa Malaysia","Malayalam","Maltese","Mam","Marathi","Mon - Myanmar","Mongolian","Nepali","Norwegian","Ojibwe - Anishinaabe","Oromo","PaOh - Myanmar","Pashto","Persian - Farsi","Polish","Portuguese - Africa","Portuguese - Brazil","Portuguese - Portugal","Punjabi","Rade","Rakhine - Myanmar","Romanian","Russian","Serbian","Slovak","Slovenian","Somali","Sorani (Iraqi Kurdish)","Spanish - Argentina","Spanish - Bolivia","Spanish - Chile","Spanish - Colombia","Spanish - Costa Rica","Spanish - Dominican Republic","Spanish - Ecuador","Spanish - El Salvador","Spanish - Guatemala","Spanish - Honduras","Spanish - Latin American Neutral","Spanish - Mexico","Spanish - Nicaragua","Spanish - Panama","Spanish - Peru","Spanish - Puerto Rico","Spanish - Spain (Castillian)","Spanish - Uruguay","Spanish - Venezuela","Swahili","Swedish","Tagalog - Filipino","Tamil","Tausug","Telugu","Thai","Turkish","Ukrainian","Urdu","Uzbek","Vietnamese","Waray","Welsh","Yoruba"];
 
@@ -197,5 +197,7 @@ async function getScripts() {
 showStep(1);
 renderLangs();
 </script>
+</body>
+</html>
 </body>
 </html>
